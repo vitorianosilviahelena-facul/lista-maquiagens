@@ -1,0 +1,72 @@
+/* Configurações gerais da página */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fdf6f8; /* Fundo rosa bem clarinho */
+    color: #4a4a4a;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    margin: 0;
+}
+
+/* Caixa principal */
+.container {
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(214, 122, 146, 0.15);
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 5px;
+    color: #b54865; /* Rosa escuro elegante */
+}
+
+.subtitulo {
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 25px;
+}
+
+/* Estilização da lista */
+.lista-maquiagem {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Estilização de cada item */
+.lista-maquiagem li {
+    background-color: #fff9fa;
+    margin-bottom: 12px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    border-left: 4px solid #d67a92; /* Detalhe lateral rosa */
+    transition: transform 0.2s, background-color 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Efeito ao passar o mouse */
+.lista-maquiagem li:hover {
+    background-color: #fceef2;
+    transform: translateX(4px); /* Leve movimento para a direita */
+}
+
+/* Nome do produto */
+.lista-maquiagem li strong {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+/* Descrição do produto */
+.lista-maquiagem li span {
+    font-size: 13px;
+    color: #666;
+}
