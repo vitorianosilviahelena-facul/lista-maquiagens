@@ -10,9 +10,22 @@
 
     <div class="container">
         <h1>✨ Essenciais de Maquiagem</h1>
-        <p class="subtitulo">Confira os 10 itens indispensáveis para o nécessaire:</p>
+        <p class="subtitulo">Busque ou adicione novos itens ao seu nécessaire:</p>
         
-        <ul class="lista-maquiagem">
+        <!-- Campo de Busca -->
+        <div class="box-acao">
+            <input type="text" id="campo-busca" placeholder="🔍 Buscar maquiagem...">
+        </div>
+
+        <!-- Campos para Adicionar Novo Item -->
+        <div class="box-adicionar">
+            <input type="text" id="novo-nome" placeholder="Nome do produto (ex: Lip Tint)">
+            <input type="text" id="nova-descricao" placeholder="Descrição curta do produto">
+            <button id="btn-adicionar">+ Adicionar Item</button>
+        </div>
+
+        <!-- Lista de Itens -->
+        <ul class="lista-maquiagem" id="lista">
             <li>
                 <strong>1. Primer Facial</strong>
                 <span>Prepara a pele e ajuda a fixar a maquiagem por mais tempo.</span>
@@ -55,6 +68,55 @@
             </li>
         </ul>
     </div>
+
+    <!-- JavaScript para fazer a Busca e o Adicionar funcionarem -->
+    <script>
+        const campoBusca = document.getElementById('campo-busca');
+        const lista = document.getElementById('lista');
+        const btnAdicionar = document.getElementById('btn-adicionar');
+        const inputNome = document.getElementById('novo-nome');
+        const inputDescricao = document.getElementById('nova-descricao');
+
+        // Função de Buscar
+        campoBusca.addEventListener('input', function() {
+            const termo = campoBusca.value.toLowerCase();
+            const itens = lista.getElementsByTagName('li');
+
+            for (let i = 0; i < itens.length; i++) {
+                const textoItem = itens[i].textContent.toLowerCase();
+                if (textoItem.includes(termo)) {
+                    itens[i].style.display = 'flex';
+                } else {
+                    itens[i].style.display = 'none';
+                }
+            }
+        });
+
+        // Função de Adicionar Novo Item
+        btnAdicionar.addEventListener('click', function() {
+            const nome = inputNome.value.trim();
+            const descricao = inputDescricao.value.trim();
+
+            if (nome === '') {
+                alert('Por favor, digite o nome da maquiagem!');
+                return;
+            }
+
+            const totalItens = lista.getElementsByTagName('li').length + 1;
+            const novoLi = document.createElement('li');
+            
+            novoLi.innerHTML = `
+                <strong>${totalItens}. ${nome}</strong>
+                <span>${descricao || 'Produto adicionado à lista.'}</span>
+            `;
+
+            lista.appendChild(novoLi);
+
+            // Limpa os campos após adicionar
+            inputNome.value = '';
+            inputDescricao.value = '';
+        });
+    </script>
 
 </body>
 </html>

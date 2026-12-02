@@ -1,7 +1,7 @@
 /* Configurações gerais da página */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #fdf6f8; /* Fundo rosa bem clarinho */
+    background-color: #fdf6f8;
     color: #4a4a4a;
     display: flex;
     justify-content: center;
@@ -23,14 +23,63 @@ h1 {
     text-align: center;
     font-size: 26px;
     margin-bottom: 5px;
-    color: #b54865; /* Rosa escuro elegante */
+    color: #b54865;
 }
 
 .subtitulo {
     text-align: center;
     font-size: 14px;
     color: #888;
+    margin-bottom: 20px;
+}
+
+/* Estilo dos campos de texto (Busca e Adicionar) */
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e6c3cd;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: #b54865;
+}
+
+.box-acao {
+    margin-bottom: 15px;
+}
+
+/* Caixa de adicionar novo item */
+.box-adicionar {
+    background-color: #fdf6f8;
+    padding: 15px;
+    border-radius: 8px;
     margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px dashed #d67a92;
+}
+
+/* Botão Adicionar */
+button {
+    background-color: #b54865;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #963650;
 }
 
 /* Estilização da lista */
@@ -40,32 +89,28 @@ h1 {
     margin: 0;
 }
 
-/* Estilização de cada item */
 .lista-maquiagem li {
     background-color: #fff9fa;
     margin-bottom: 12px;
     padding: 14px 18px;
     border-radius: 8px;
-    border-left: 4px solid #d67a92; /* Detalhe lateral rosa */
+    border-left: 4px solid #d67a92;
     transition: transform 0.2s, background-color 0.2s;
     display: flex;
     flex-direction: column;
 }
 
-/* Efeito ao passar o mouse */
 .lista-maquiagem li:hover {
     background-color: #fceef2;
-    transform: translateX(4px); /* Leve movimento para a direita */
+    transform: translateX(4px);
 }
 
-/* Nome do produto */
 .lista-maquiagem li strong {
     font-size: 16px;
     color: #333;
     margin-bottom: 4px;
 }
 
-/* Descrição do produto */
 .lista-maquiagem li span {
     font-size: 13px;
     color: #666;
