@@ -3,81 +3,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Maquiagens</title>
+    <title>Necessaire Glam | Lista de Maquiagens</title>
+    
+    <!-- Carrega o Bootstrap 5 automaticamente sem corte de link -->
+    <script>
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = 'https://' + 'cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css';
+        document.head.appendChild(link);
+    </script>
+
+    <!-- Seu CSS personalizado -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="bg-fundo-rosa min-vh-100 py-5">
 
     <div class="container">
-        <h1>✨ Essenciais de Maquiagem</h1>
-        <p class="subtitulo">Busque ou adicione novos itens ao seu nécessaire:</p>
-        
-        <!-- Campo de Busca -->
-        <div class="box-acao">
-            <input type="text" id="campo-busca" placeholder="🔍 Buscar maquiagem...">
-        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-9 col-lg-7">
+                
+                <!-- Card Principal do Bootstrap -->
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                    
+                    <!-- Cabeçalho Estilizado -->
+                    <div class="cabecalho-rosa text-white text-center p-4">
+                        <span class="badge bg-white text-rosa rounded-pill px-3 py-2 mb-2 fw-semibold">
+                            💄 Meu Nécessaire
+                        </span>
+                        <h1 class="h3 fw-bold mb-1">Essenciais de Maquiagem</h1>
+                        <p class="small mb-0 opacity-75">Organize, pesquise e adicione seus produtos favoritos</p>
+                    </div>
 
-        <!-- Campos para Adicionar Novo Item -->
-        <div class="box-adicionar">
-            <input type="text" id="novo-nome" placeholder="Nome do produto (ex: Lip Tint)">
-            <input type="text" id="nova-descricao" placeholder="Descrição curta do produto">
-            <button id="btn-adicionar">+ Adicionar Item</button>
-        </div>
+                    <div class="card-body p-4 p-md-5 bg-white">
+                        
+                        <!-- Barra de Busca com Grupo de Input do Bootstrap -->
+                        <div class="input-group input-group-lg mb-4 shadow-sm rounded-3">
+                            <span class="input-group-text bg-white border-end-0">🔍</span>
+                            <input type="text" id="campo-busca" class="form-control border-start-0 fs-6" placeholder="Pesquisar produto na lista...">
+                        </div>
 
-        <!-- Lista de Itens -->
-        <ul class="lista-maquiagem" id="lista">
-            <li>
-                <strong>1. Primer Facial</strong>
-                <span>Prepara a pele e ajuda a fixar a maquiagem por mais tempo.</span>
-            </li>
-            <li>
-                <strong>2. Base Líquida</strong>
-                <span>Uniformiza o tom da pele com acabamento natural.</span>
-            </li>
-            <li>
-                <strong>3. Corretivo</strong>
-                <span>Disfarça olheiras, manchas e pequenas imperfeições.</span>
-            </li>
-            <li>
-                <strong>4. Pó Translúcido</strong>
-                <span>Sela a pele e controla o brilho ao longo do dia.</span>
-            </li>
-            <li>
-                <strong>5. Blush</strong>
-                <span>Devolve o aspecto saudável e corado às maçãs do rosto.</span>
-            </li>
-            <li>
-                <strong>6. Iluminador</strong>
-                <span>Destaca os pontos altos do rosto com brilho sutil.</span>
-            </li>
-            <li>
-                <strong>7. Paleta de Sombras</strong>
-                <span>Cores neutras e cintilantes para variar o visual dos olhos.</span>
-            </li>
-            <li>
-                <strong>8. Delineador</strong>
-                <span>Define o olhar com traços finos ou marcados.</span>
-            </li>
-            <li>
-                <strong>9. Máscara de Cílios</strong>
-                <span>Alonga e dá volume aos cílios.</span>
-            </li>
-            <li>
-                <strong>10. Batom ou Gloss</strong>
-                <span>Finaliza a produção com cor e hidratação nos lábios.</span>
-            </li>
-        </ul>
+                        <!-- Formulário para Adicionar Novo Item -->
+                        <div class="card bg-light border-0 rounded-3 p-3 mb-4">
+                            <h2 class="h6 fw-bold text-rosa mb-3">➕ Adicionar novo item</h2>
+                            <div class="row g-2">
+                                <div class="col-md-5">
+                                    <input type="text" id="novo-nome" class="form-control" placeholder="Nome (ex: Lip Tint)">
+                                </div>
+                                <div class="col-md-7">
+                                    <input type="text" id="nova-descricao" class="form-control" placeholder="Para que serve?">
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <button id="btn-adicionar" class="btn btn-rosa w-100 fw-semibold py-2">
+                                        Adicionar à Lista
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contador de Itens -->
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold text-secondary small text-uppercase">Itens cadastrados</span>
+                            <span id="contador" class="badge rounded-pill bg-rosa-suave text-rosa px-3 py-2">10 itens</span>
+                        </div>
+
+                        <!-- Lista com List Group do Bootstrap -->
+                        <ul class="list-group list-group-flush" id="lista">
+                            <li class="list-group-item border rounded-3 mb-2 p-3 item-maquiagem d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="d-block text-dark">1. Primer Facial</strong>
+                                    <small class="text-muted">Prepara a pele e ajuda a fixar a maquiagem por mais tempo.</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger btn-excluir ms-2" title="Remover">✕</button>
+                            </li>
+                            <li class="list-group-item border rounded-3 mb-2 p-3 item-maquiagem d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="d-block text-dark">2. Base Líquida</strong>
+                                    <small class="text-muted">Uniformiza o tom da pele com acabamento natural.</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger btn-excluir ms-2" title="Remover">✕</button>
+                            </li>
+                            <li class="list-group-item border rounded-3 mb-2 p-3 item-maquiagem d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="d-block text-dark">3. Corretivo</strong>
+                                    <small class="text-muted">Disfarça olheiras, manchas e pequenas imperfeições.</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger btn-excluir ms-2" title="Remover">✕</button>
+                            </li>
+                            <li class="list-group-item border rounded-3 mb-2 p-3 item-maquiagem d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="d-block text-dark">4. Pó Translúcido</strong>
+                                    <small class="text-muted">Sela a pele e controla o brilho ao longo do dia.</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger btn-excluir ms-2" title="Remover">✕</button>
+                            </li>
+                            <li class="list-group-item border rounded-3 mb-2 p-3 item-maquiagem d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="d-block text-dark">5. Blush</strong>
+                                    <small class="text-muted">Devolve o aspecto saudável e corado às maçãs do rosto.</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger btn-excluir ms-2" title="Remover">✕</button>
+                            </li>
+                            <li class="list-group-item border rounded-3 mb-2 p-3 item-maquiagem d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="d-block text-dark">6. Iluminador</strong>
+                                    <small class="text-muted">Destaca os pontos altos do rosto com brilho sutil.</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger btn-excluir ms-2" title="Remover">✕</button>
+                            </li>
+                            <li class="list-group-item border rounded-3 mb-2 p-3 item-maquiagem d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="d-block text-dark">7. Paleta de Sombras</strong>
+                                    <small class="text-muted">Cores neutras e cintilantes para variar o visual dos olhos.</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger btn-excluir ms-2" title="Remover">✕</button>
+                            </li>
+                            <li class="list-group-item border rounded-3 mb-2 p-3 item-maquiagem d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="d-block text-dark">8. Delineador</strong>
+                                    <small class="text-muted">Define o olhar com traços finos ou marcados.</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger btn-excluir ms-2" title="Remover">✕</button>
+                            </li>
+                            <li class="list-group-item border rounded-3 mb-2 p-3 item-maquiagem d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="d-block text-dark">9. Máscara de Cílios</strong>
+                                    <small class="text-muted">Alonga e dá volume aos cílios.</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger btn-excluir ms-2" title="Remover">✕</button>
+                            </li>
+                            <li class="list-group-item border rounded-3 mb-2 p-3 item-maquiagem d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="d-block text-dark">10. Batom ou Gloss</strong>
+                                    <small class="text-muted">Finaliza a produção com cor e hidratação nos lábios.</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger btn-excluir ms-2" title="Remover">✕</button>
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </div>
 
-    <!-- JavaScript para fazer a Busca e o Adicionar funcionarem -->
+    <!-- JavaScript para Busca, Adição, Exclusão e Contador -->
     <script>
         const campoBusca = document.getElementById('campo-busca');
         const lista = document.getElementById('lista');
         const btnAdicionar = document.getElementById('btn-adicionar');
         const inputNome = document.getElementById('novo-nome');
         const inputDescricao = document.getElementById('nova-descricao');
+        const contador = document.getElementById('contador');
 
-        // Função de Buscar
+        function atualizarContador() {
+            const total = lista.querySelectorAll('li:not(.d-none)').length;
+            contador.textContent = total === 1 ? '1 item' : total + ' itens';
+        }
+
         campoBusca.addEventListener('input', function() {
             const termo = campoBusca.value.toLowerCase();
             const itens = lista.getElementsByTagName('li');
@@ -85,14 +168,16 @@
             for (let i = 0; i < itens.length; i++) {
                 const textoItem = itens[i].textContent.toLowerCase();
                 if (textoItem.includes(termo)) {
-                    itens[i].style.display = 'flex';
+                    itens[i].classList.remove('d-none');
+                    itens[i].classList.add('d-flex');
                 } else {
-                    itens[i].style.display = 'none';
+                    itens[i].classList.remove('d-flex');
+                    itens[i].classList.add('d-none');
                 }
             }
+            atualizarContador();
         });
 
-        // Função de Adicionar Novo Item
         btnAdicionar.addEventListener('click', function() {
             const nome = inputNome.value.trim();
             const descricao = inputDescricao.value.trim();
@@ -104,17 +189,21 @@
 
             const totalItens = lista.getElementsByTagName('li').length + 1;
             const novoLi = document.createElement('li');
+            novoLi.className = 'list-group-item border rounded-3 mb-2 p-3 item-maquiagem d-flex justify-content-between align-items-center';
             
-            novoLi.innerHTML = `
-                <strong>${totalItens}. ${nome}</strong>
-                <span>${descricao || 'Produto adicionado à lista.'}</span>
-            `;
+            novoLi.innerHTML = '<div><strong class="d-block text-dark">' + totalItens + '. ' + nome + '</strong><small class="text-muted">' + (descricao || 'Produto adicionado à lista.') + '</small></div><button class="btn btn-sm btn-outline-danger btn-excluir ms-2" title="Remover">✕</button>';
 
             lista.appendChild(novoLi);
-
-            // Limpa os campos após adicionar
             inputNome.value = '';
             inputDescricao.value = '';
+            atualizarContador();
+        });
+
+        lista.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn-excluir')) {
+                e.target.closest('li').remove();
+                atualizarContador();
+            }
         });
     </script>
 

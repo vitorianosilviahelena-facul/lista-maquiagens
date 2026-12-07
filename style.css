@@ -1,117 +1,38 @@
-/* Configurações gerais da página */
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #fdf6f8;
-    color: #4a4a4a;
-    display: flex;
-    justify-content: center;
-    padding: 40px 20px;
-    margin: 0;
+
+.bg-fundo-rosa {
+    background-color: #fdf2f5;
 }
 
-/* Caixa principal */
-.container {
-    background-color: #ffffff;
-    padding: 35px;
-    border-radius: 12px;
-    box-shadow: 0 6px 15px rgba(214, 122, 146, 0.15);
-    width: 100%;
-    max-width: 500px;
+.cabecalho-rosa {
+    background: linear-gradient(135deg, #c95b78, #9e3b55);
 }
 
-h1 {
-    text-align: center;
-    font-size: 26px;
-    margin-bottom: 5px;
+.text-rosa {
     color: #b54865;
 }
 
-.subtitulo {
-    text-align: center;
-    font-size: 14px;
-    color: #888;
-    margin-bottom: 20px;
+.bg-rosa-suave {
+    background-color: #fce4ec;
 }
 
-/* Estilo dos campos de texto (Busca e Adicionar) */
-input[type="text"] {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #e6c3cd;
-    border-radius: 8px;
-    font-size: 14px;
-    box-sizing: border-box;
-    outline: none;
-    transition: border-color 0.2s;
-}
-
-input[type="text"]:focus {
-    border-color: #b54865;
-}
-
-.box-acao {
-    margin-bottom: 15px;
-}
-
-/* Caixa de adicionar novo item */
-.box-adicionar {
-    background-color: #fdf6f8;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    border: 1px dashed #d67a92;
-}
-
-/* Botão Adicionar */
-button {
+.btn-rosa {
     background-color: #b54865;
-    color: white;
+    color: #ffffff;
     border: none;
-    padding: 12px;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.2s;
 }
 
-button:hover {
+.btn-rosa:hover {
     background-color: #963650;
+    color: #ffffff;
 }
 
-/* Estilização da lista */
-.lista-maquiagem {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
+.item-maquiagem {
+    border-left: 4px solid #d67a92 !important;
+    background-color: #fffbfc;
+    transition: transform 0.15s ease;
 }
 
-.lista-maquiagem li {
-    background-color: #fff9fa;
-    margin-bottom: 12px;
-    padding: 14px 18px;
-    border-radius: 8px;
-    border-left: 4px solid #d67a92;
-    transition: transform 0.2s, background-color 0.2s;
-    display: flex;
-    flex-direction: column;
-}
-
-.lista-maquiagem li:hover {
-    background-color: #fceef2;
+.item-maquiagem:hover {
     transform: translateX(4px);
-}
-
-.lista-maquiagem li strong {
-    font-size: 16px;
-    color: #333;
-    margin-bottom: 4px;
-}
-
-.lista-maquiagem li span {
-    font-size: 13px;
-    color: #666;
+    background-color: #fff5f8;
 }
